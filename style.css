@@ -1708,7 +1708,8 @@ html {
     display: flex;
     align-items: center;
     padding: 40px 5%;
-    overflow: hidden;
+    overflow-x: clip;
+    overflow-y: visible;
     background:
         radial-gradient(circle at 78% 55%,
         rgba(0, 119, 255, 0.30),
@@ -3308,7 +3309,11 @@ body:not(.certificates-page):not(.contact-page) #projects .project-card:hover p 
 }
 
 .home-image .main-portrait {
-    transform: none !important;
+    position: relative !important;
+    top: 0 !important;
+    translate: 0 500px !important;
+    transform: scale(1.1) !important;
+    transform-origin: bottom center !important;
 }
 
 @keyframes portraitEntranceFinal {
