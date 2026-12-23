@@ -1,87 +1,61 @@
-// Type the portfolio logo first, then the home introduction.
+// Run one reliable typewriter sequence: logo, name, role, then introduction.
 (function initPortfolioIntroTypewriter() {
-    const logo = document.querySelector(".logo-typewriter");
-    const heading = document.querySelector(".hero-typewriter-heading");
-    const description = document.querySelector(".hero-typewriter-description");
+    const selectors = [
+        [".logo-typewriter", 65],
+        [".hero-typewriter-heading", 70],
+        [".hero-typewriter-role", 75],
+        [".hero-typewriter-description", 22]
+    ];
+
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) return;
+    const items = selectors
+        .map(([selector, speed]) => {
+            const element = document.querySelector(selector);
+            if (!element) return null;
+            return {
+                element,
+                text: element.dataset.text || element.textContent.trim(),
+                speed: reducedMotion ? 12 : speed
+            };
+        })
+        .filter(Boolean);
 
-    const items = [
-        [logo, 75],
-        [heading, 85],
-        [description, 24]
-    ].filter(([element]) => element);
+    if (!items.length) return;
 
-    items.forEach(([element]) => {
+    // Capture every original string before clearing any element.
+    items.forEach(({ element }) => {
         element.textContent = "";
+        element.classList.remove("is-typing");
     });
 
-    function typeNext(index) {
-        if (index >= items.length) return;
-        const [element, speed] = items[index];
-        const value = element.dataset.text || element.textContent;
-        let character = 0;
-        element.classList.add("is-typing");
-        const timer = window.setInterval(() => {
-            element.textContent = value.slice(0, ++character);
-            if (character >= value.length) {
-                window.clearInterval(timer);
-                element.classList.remove("is-typing");
-                window.setTimeout(() => typeNext(index + 1), 350);
+    function typeItem(itemIndex) {
+        if (itemIndex >= items.length) return;
+
+        const item = items[itemIndex];
+        let position = 0;
+        item.element.classList.add("is-typing");
+
+        function typeCharacter() {
+            position += 1;
+            item.element.textContent = item.text.slice(0, position);
+
+            if (position < item.text.length) {
+                window.setTimeout(typeCharacter, item.speed);
+                return;
             }
-        }, speed);
+
+            item.element.classList.remove("is-typing");
+            window.setTimeout(() => typeItem(itemIndex + 1), 300);
+        }
+
+        typeCharacter();
     }
 
-    typeNext(0);
+    // Start after the page has painted so the cleared text is visible as an effect.
+    window.requestAnimationFrame(() => {
+        window.setTimeout(() => typeItem(0), 150);
+    });
 })();
-
-// Animated Typing Effect
-
-const typingElement = document.querySelector(".typing");
-
-const words = [
-    "IT Student",
-];
-
-let wordIndex = 0;
-let characterIndex = 0;
-let deleting = false;
-
-function typeEffect() {
-
-    const currentWord = words[wordIndex];
-
-    if (!deleting) {
-
-        typingElement.textContent =
-            currentWord.substring(0, characterIndex + 1);
-
-        characterIndex++;
-
-        if (characterIndex === currentWord.length) {
-            deleting = true;
-            setTimeout(typeEffect, 1200);
-            return;
-        }
-
-    } else {
-
-        typingElement.textContent =
-            currentWord.substring(0, characterIndex - 1);
-
-        characterIndex--;
-
-        if (characterIndex === 0) {
-            deleting = false;
-            wordIndex = (wordIndex + 1) % words.length;
-        }
-
-    }
-
-    setTimeout(typeEffect, deleting ? 70 : 120);
-}
-
-if (typingElement) typeEffect();
 
 // Trigger the certificate heading motion specifically after clicking
 // "View My Certificates" on the home page.
@@ -805,68 +779,109 @@ window.addEventListener("load", function () {
     window.addEventListener('beforeunload', () => cancelAnimationFrame(raf), { once: true });
 })();
 
-// Type project titles and descriptions one character at a time when the section enters view.
+// Type the Projects heading, card titles, and descriptions when the
+// visitor reaches the Projects section (including via the top navigation).
 (function initProjectTyping() {
-    const cards = document.querySelectorAll('#projects .project-card');
-    if (!cards.length) return;
+    const section = document.querySelector('#projects');
+    if (!section) return;
 
+    const heading = section.querySelector(':scope > h2');
+    const elements = [
+        ...(heading ? [heading] : []),
+        ...section.querySelectorAll('.project-card h3, .project-card p')
+    ];
+    if (!elements.length) return;
+
+    const textItems = elements.map(element => ({
+        element,
+        text: element.textContent.trim().replace(/\s+/g, ' ')
+    }));
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const textItems = [];
-    cards.forEach(card => {
-        card.querySelectorAll('h3, p').forEach(element => {
-            const originalText = element.textContent.trim().replace(/\\s+/g, ' ');
-            element.textContent = '';
-            element.classList.add('typing-text');
-            element.setAttribute('aria-label', originalText);
-            textItems.push({ element, text: originalText });
-        });
-    });
 
-    if (reducedMotion) {
+    if (reducedMotion) return;
+
+    let active = false;
+    let navigationRestart = false;
+    let timers = [];
+
+    function stopTyping() {
+        active = false;
+        timers.forEach(timer => {
+            clearInterval(timer);
+            clearTimeout(timer);
+        });
+        timers = [];
         textItems.forEach(item => {
             item.element.textContent = item.text;
             item.element.classList.remove('typing-text');
         });
-        return;
     }
 
-    let started = false;
     function startTyping() {
-        if (started) return;
-        started = true;
-        let itemIndex = 0;
+        if (active) return;
+        active = true;
 
+        textItems.forEach(item => {
+            item.element.textContent = '';
+            item.element.classList.add('typing-text');
+            item.element.setAttribute('aria-label', item.text);
+        });
+
+        let itemIndex = 0;
         function typeNextItem() {
-            if (itemIndex >= textItems.length) {
-                textItems.forEach(item => item.element.classList.remove('typing-text'));
+            if (!active || itemIndex >= textItems.length) {
+                if (active) textItems.forEach(item => item.element.classList.remove('typing-text'));
                 return;
             }
+
             const item = textItems[itemIndex++];
             let characterIndex = 0;
             const timer = setInterval(() => {
-                item.element.textContent += item.text.charAt(characterIndex);
-                characterIndex++;
+                if (!active) {
+                    clearInterval(timer);
+                    return;
+                }
+                item.element.textContent += item.text.charAt(characterIndex++);
                 if (characterIndex >= item.text.length) {
                     clearInterval(timer);
-                    setTimeout(typeNextItem, 350);
+                    const nextTimer = setTimeout(typeNextItem, 250);
+                    timers.push(nextTimer);
                 }
-            }, 35);
+            }, 38);
+            timers.push(timer);
         }
         typeNextItem();
     }
 
-    const section = document.querySelector('#projects');
-    if ('IntersectionObserver' in window && section) {
+    if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(entries => {
-            if (entries.some(entry => entry.isIntersecting)) {
-                startTyping();
-                observer.disconnect();
-            }
-        }, { threshold: 0.2 });
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    startTyping();
+                } else if (active && !navigationRestart) {
+                    stopTyping();
+                }
+            });
+        }, { threshold: 0.01 });
         observer.observe(section);
     } else {
         startTyping();
     }
+
+    // Use document-level capture so the Projects link is caught reliably,
+    // regardless of the surrounding navigation markup or other click handlers.
+    document.addEventListener('click', event => {
+        const link = event.target.closest('a[href="#projects"]');
+        if (!link) return;
+
+        navigationRestart = true;
+        stopTyping();
+
+        // Let the browser perform its normal anchor scroll, then restart typing.
+        requestAnimationFrame(() => {
+            startTyping();
+        });
+    }, true);
 })();
 
 // Gmail and Phone labels use CSS step animations so the typewriter effect

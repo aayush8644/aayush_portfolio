@@ -2237,12 +2237,14 @@ body:not(.certificates-page):not(.contact-page) .home-content h1 span {
 }
 .logo-typewriter.is-typing,
 .hero-typewriter-heading.is-typing,
+.hero-typewriter-role.is-typing,
 .hero-typewriter-description.is-typing {
     border-right: 2px solid #c5d8c2;
     padding-right: 4px;
     animation: heroTypewriterCaret .75s steps(1) infinite;
 }
-.hero-typewriter-heading {
+.hero-typewriter-heading,
+.hero-typewriter-role {
     display: inline;
 }
 .hero-typewriter-description {
@@ -2253,6 +2255,7 @@ body:not(.certificates-page):not(.contact-page) .home-content h1 span {
 }
 @media (prefers-reduced-motion: reduce) {
     .hero-typewriter-heading,
+    .hero-typewriter-role,
     .hero-typewriter-description {
         border-right: 0;
         animation: none;
