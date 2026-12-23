@@ -354,7 +354,20 @@ footer {
 }
 
 .home-image {
-    animation: slideLeft 1s ease;
+    animation: portraitSlideIn 1.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform, opacity;
+}
+
+@keyframes portraitSlideIn {
+    from {
+        opacity: 0;
+        transform: translate3d(90px, 0, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
 }
 
 @keyframes slideRight {
@@ -384,6 +397,16 @@ footer {
     }
 
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .home-image {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        will-change: auto;
+    }
+}
+
 /* TYPING ANIMATION */
 
 .typing {
@@ -3276,4 +3299,35 @@ body:not(.certificates-page):not(.contact-page) #projects .project-card:hover p 
 }
 @media (max-width: 600px) {
     .navbar .logo { font-size: 19px; letter-spacing: .5px; }
+}
+
+/* FINAL FIX: animate the portrait wrapper, not the image itself.
+   Earlier legacy rules disabled image animation and offset the image. */
+.home-image {
+    animation: portraitEntranceFinal 1.6s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    will-change: transform, opacity;
+}
+
+.home-image .main-portrait {
+    transform: none !important;
+}
+
+@keyframes portraitEntranceFinal {
+    from {
+        opacity: 0;
+        transform: translate3d(180px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-image {
+        animation: none !important;
+        opacity: 1;
+        transform: none !important;
+        will-change: auto;
+    }
 }
