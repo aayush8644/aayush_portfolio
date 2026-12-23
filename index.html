@@ -16,20 +16,36 @@
 
 <body>
 
+    <div id="dot-grid-bg" aria-hidden="true"><canvas></canvas></div>
+    <div id="antigravity-bg" aria-hidden="true"><canvas></canvas></div>
+
     <!-- Navigation Bar -->
 
     <header>
         <nav class="navbar">
 
-            <h2 class="logo">WELCOME TO MY PORTFOLIO</h2>
+            <h2 class="logo"><span class="logo-typewriter" data-text="WELCOME TO MY PORTFOLIO">WELCOME TO MY PORTFOLIO</span></h2>
 
             <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
+                <a href="https://github.com/aayush8644" target="_blank" title="GitHub">
+        <i class="fa-brands fa-github"></i>
+    </a>
+
+                <a href="https://www.linkedin.com/in/aayush-chaurasiya-0161613b7/"
+   target="_blank"
+   rel="noopener noreferrer"
+   title="LinkedIn">
+    <i class="fa-brands fa-linkedin"></i>
+</a>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#certificates">Certificates</a></li>
+                <a href="#view-certificates">Certificates</a>
                 <li><a href="#contact">Contact</a></li>
+                 <div class="social-nav">
+    
+</div>
+
             </ul>
 
         </nav>
@@ -41,125 +57,149 @@
     <!-- Home Section -->
 
 <section class="home" id="home">
-
     <div class="home-container">
 
         <div class="home-content">
 
-           
-
-            <h1>Hi, I'm <span>Aayush Chaurasiya</span></h1>
+            <h1><span class="hero-typewriter-heading" data-text="Hi, I'm Aayush Chaurasiya">Hi, I'm Aayush Chaurasiya</span></h1>
 
             <h2>I am an <span class="typing">Information Technology Student</span></h2>
 
-            <p>
-                I am passionate about technology, software development
-                and creating innovative digital solutions.
-                I enjoy learning new technologies and building projects.
-            </p>
+            <p class="hero-typewriter-description" data-text="I am passionate about technology, software development and creating innovative digital solutions. I enjoy learning new technologies and building projects.">I am passionate about technology, software development and creating innovative digital solutions. I enjoy learning new technologies and building projects.</p>
 
-            <a href="#contact" class="btn">Contact Me</a>
-            <a href="./Aayush_cv.pdf" download class="btn">
-    <i class="fas fa-download"></i> Download CV
-</a>
+           
+
+            <a href="documents/Aayush%20cv.pdf" class="btn" download="Aayush-CV.pdf">
+                <i class="fas fa-download"></i> Download CV
+            </a>
 
         </div>
 
-        <div class="home-image">
+   <div class="home-image">
 
-            <img src="profile.jpg" alt="Aayush Profile">
+    <div class="portrait-glow"></div>
 
-        </div>
+    <div class="ghost-portrait"></div>
+
+    <img
+        src="image/profile-cutout.png"
+        class="main-portrait"
+        alt="Aayush Chaurasiya"
+    >
+
+</div>
 
     </div>
 
 </section>
 
-    <!-- About Section -->
 
-    <section id="about" class="about">
+   <!-- ABOUT SECTION -->
+<section id="about" class="about-section">
 
-        <h2>About Me</h2>
+    <div class="about-wrapper">
 
-        <p>
-            I am an Information Technology student
-            interested in software development,
-            web development and modern technologies.
-            I enjoy learning new skills and building
-            practical projects.
-        </p>
+        <!-- LEFT SIDE: CENTER-STAGE DEVICE SHOWCASE (ABOUT CONTENT ONLY) -->
+        <div class="about-left">
+            <div class="about-device-stage" aria-label="3D tablet and phone showcasing the About Me section">
+                <div class="about-device-shadow"></div>
 
-    </section>
+                <div class="about-tablet">
+                    <div class="device-camera"></div>
+                    <div class="tablet-screen">
+                        <div class="tablet-site-nav">
+                            <strong><i class="fas fa-code"></i> Aayush</strong>
+                            <nav><span>Home</span><b>About</b><span>Skills</span><span>Projects</span><span>Certificates</span><span>Contact</span></nav>
+                            <span class="tablet-connect">Let's Connect <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                        <div class="tablet-about-heading">
+                            <h3>About Me</h3><span></span>
+                        </div>
+                        <div class="tablet-about-layout">
+                            <article class="tablet-profile-card">
+                                <div class="tablet-code-icon"><i class="fas fa-code"></i></div>
+                                <h4>Aspiring Developer</h4>
+                                <p>Information Technology Student</p>
+                                <div class="tablet-availability"><i class="fas fa-circle"></i> Open to Internship Opportunities</div>
+                                <div class="tablet-profile-divider"></div>
+                                <ul>
+                                    <li><i class="fas fa-laptop-code"></i> Software Development</li>
+                                    <li><i class="fas fa-globe"></i> Web Development</li>
+                                    <li><i class="fas fa-lightbulb"></i> Emerging Technologies</li>
+                                </ul>
+                            </article>
+                            <article class="tablet-bio">
+                                <span class="device-kicker">WHO I AM</span>
+                                <h4>Building Skills. Creating Solutions.</h4>
+                                <p>I’m an Information Technology student focused on software development and building useful digital experiences.</p>
+                                <p>I turn what I learn into practical projects, exploring ideas through code and improving them with hands-on problem-solving.</p>
+                                <p>I’m committed to continuous learning and strengthening my skills across programming, web technologies, and modern development tools.</p>
+                                <p>I value teamwork, clear communication, and sharing ideas. I enjoy collaborating with others to create thoughtful, reliable solutions.</p>
+                                <div class="tablet-goal"><i class="fas fa-rocket"></i><div><strong>My Current Goal</strong><p>I’m seeking a developer internship where I can apply my knowledge, learn from an experienced team, and contribute to meaningful projects.</p></div></div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
 
-<!-- SKILLS SECTION -->
-
-<section id="skills" class="skills">
-
-    <h2>My <span>Skills</span></h2>
-
-    <div class="skill-container">
-
-        <div class="skill-item">
-            <div class="skill-info">
-                <span>HTML</span>
-                <span>75%</span>
+                <div class="about-phone">
+                    <div class="phone-side-button"></div>
+                    <div class="phone-screen">
+                        <div class="phone-topline"><span class="phone-camera"></span><span class="phone-screen-brand">AAYUSH<span>.</span></span><i class="fas fa-ellipsis"></i></div>
+                        <div class="phone-avatar"><i class="fas fa-code"></i></div>
+                        <span class="phone-kicker">HELLO, I'M</span>
+                        <h4>Aspiring<br>Developer</h4>
+                        <p class="phone-role">Information Technology Student</p>
+                        <div class="phone-open"><i class="fas fa-circle"></i> OPEN TO INTERNSHIP</div>
+                        <div class="phone-divider"></div>
+                        <span class="phone-detail"><i class="fas fa-laptop-code"></i><b>Software Development</b></span>
+                        <span class="phone-detail"><i class="fas fa-globe"></i><b>Web Development</b></span>
+                        <span class="phone-detail"><i class="fas fa-lightbulb"></i><b>Always Learning</b></span>
+                        <div class="phone-bottom"><span>BUILDING THE FUTURE</span><i class="fas fa-arrow-up-right-from-square"></i></div>
+                    </div>
+                </div>
             </div>
-            <div class="progress-bar">
-                <div class="progress html"></div>
-            </div>
-        </div>
-
-        <div class="skill-item">
-            <div class="skill-info">
-                <span>CSS</span>
-                <span>65%</span>
-            </div>
-            <div class="progress-bar">
-                <div class="progress css"></div>
-            </div>
-        </div>
-
-        <div class="skill-item">
-            <div class="skill-info">
-                <span>JavaScript</span>
-                <span>50%</span>
-            </div>
-            <div class="progress-bar">
-                <div class="progress javascript"></div>
-            </div>
-        </div>
-
-        <div class="skill-item">
-            <div class="skill-info">
-                <span>Flutter</span>
-                <span>70%</span>
-            </div>
-            <div class="progress-bar">
-                <div class="progress flutter"></div>
-            </div>
-        </div>
-
-        <div class="skill-item">
-            <div class="skill-info">
-                <span>Dart</span>
-                <span>60%</span>
-            </div>
-            <div class="progress-bar">
-                <div class="progress dart"></div>
+            <div class="about-contact-cta">
+                <a href="contact.html" class="about-contact-btn">
+                    Let's Connect <i class="fas fa-arrow-right"></i>
+                </a>
             </div>
         </div>
+
+
 
     </div>
 
 </section>
-   
-    
+
+<!-- SCROLL-DRIVEN SKILLS SPIRAL -->
+<section class="sk-section" id="skills">
+    <div class="sk-sticky">
+        <div class="skills-heading">
+            <h2>My <span>Skills</span></h2>
+            <p class="sk-intro">Technologies I use to build and develop applications.</p>
+        </div>
+        <div class="sk-stage">
+            <ul class="sk-list">
+                <li class="sk-item"><i class="fa-brands fa-html5"></i><span>HTML</span></li>
+                <li class="sk-item"><i class="fa-brands fa-css3-alt"></i><span>CSS</span></li>
+                <li class="sk-item"><i class="fa-brands fa-js"></i><span>JavaScript</span></li>
+                <li class="sk-item"><i class="fa-brands fa-python"></i><span>Python</span></li>
+                <li class="sk-item"><i class="fa-solid fa-c"></i><span>C</span></li>
+                <li class="sk-item"><i class="fa-solid fa-code"></i><span>C++</span></li>
+                <li class="sk-item"><i class="fa-brands fa-java"></i><span>Java</span></li>
+                <li class="sk-item"><i class="fa-brands fa-react"></i><span>React.js</span></li>
+                <li class="sk-item"><i class="fa-brands fa-node-js"></i><span>Node.js</span></li>
+                <li class="sk-item"><i class="fa-solid fa-mobile-screen-button"></i><span>Flutter</span></li>
+            </ul>
+        </div>
+        <p class="skills-hint"><i class="fa-solid fa-arrow-down"></i> Scroll to explore my skills</p>
+    </div>
+</section>
 
     <!-- PROJECTS SECTION -->
 
 <section id="projects" class="projects">
-
-    <h2>My Projects</h2>
+ <h2>My Projects</h2>
 
     <div class="project-container">
 
@@ -180,7 +220,7 @@
         </div>
 
         <div class="project-card">
-            <h3>Civil Engineer Evaluator</h3>
+            <h3>Civil Evaluator</h3>
             <p>
                 An application designed to support
                 civil engineering evaluation activities.
@@ -190,10 +230,9 @@
     </div>
 
     <div class="certificate-button">
-        <a href="certificates.html" class="btn">
-            <i class="fas fa-certificate"></i>
-            View My Certificates
-        </a>
+       <a href="certificates.html" class="btn" id="view-certificates">
+    View My Certificates
+</a>
     </div>
 
 </section>
@@ -201,31 +240,30 @@
 
 
 
-    <!-- Contact Section -->
+     <!-- Contact Section -->
 
-    <div class="social-links">
+   <section class="contact" id="contact">
+      <div class="contact-info">
 
-    <a href="https://github.com/aayush8644"
-       target="_blank"
-       rel="noopener noreferrer">
+        <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <h3>Email</h3>
+            <a href="mailto:aayush9812286449@gmail.com">
+                aayush9812286449@gmail.com
+                
+            </a>
+        </div>
 
-        <i class="fab fa-github"></i>
-        GitHub
+        <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <h3>Phone</h3>
+            <a href="tel:+9779868950300">
+                +977 9868950300
+            </a>
+        </div>
 
-    </a>
-
-    <a href="https://www.linkedin.com/in/aayush-chaurasiya-0161613b7/"
-       target="_blank"
-       rel="noopener noreferrer">
-
-        <i class="fab fa-linkedin"></i>
-        LinkedIn
-
-    </a>
-    
-
-</div>
-
+    </div>
+</section>
 
     <!-- Footer -->
 
@@ -243,3 +281,4 @@
 </body>
 
 </html>
+

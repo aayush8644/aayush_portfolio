@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let's Connect | Aayush Chaurasiya</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="contact-page">
+    <main class="contact-page-wrap">
+        <canvas id="contact-threads" class="contact-threads-canvas" aria-hidden="true"></canvas>
+        <section class="contact-box">
+            <a href="index.html" class="back-home"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+            <span class="contact-eyebrow">LET'S START A CONVERSATION</span>
+            <h1>Let's <span>Connect</span></h1>
+            <p>Interested in an internship, collaboration, or discussing an opportunity? Send me a message.</p>
+            <form class="contact-form contact-page-form" action="https://formspree.io/f/xyejkrvj" method="POST">
+                <label>Full Name
+                    <input type="text" name="name" placeholder="Enter your name" required>
+                </label>
+                <label>Company Name <span class="optional-label">(Optional)</span>
+                    <input type="text" name="company" placeholder="Enter company name">
+                </label>
+                <label>Work Email
+                    <input type="email" name="email" placeholder="Enter your email" required>
+                </label>
+                <label>Subject
+                    <input type="text" name="subject" placeholder="Internship Opportunity" required>
+                </label>
+                <label>Message
+                    <textarea name="message" rows="6" placeholder="Write your message here..." required></textarea>
+                </label>
+                <button type="submit" class="contact-submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

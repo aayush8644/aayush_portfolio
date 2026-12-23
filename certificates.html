@@ -1,26 +1,40 @@
 <!DOCTYPE html>
 <html lang="en"> <head>  <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">     <title>My Certificates | Aayush Chaurasiya\</title> <link rel="stylesheet" href="style.css"> </head> 
-<body>
-<section class="certificates">
+<body class="certificates-page">
+<section class="certificates" id="certificates">
+    <canvas class="web-threads-canvas" id="certificate-threads" aria-hidden="true"></canvas>
+    <div class="certificate-content">
+    <div class="certificate-heading">
+        <p class="certificate-eyebrow">MY ACHIEVEMENTS</p>
+        <h1>My <span>Certificates</span></h1>
+        <p class="certificate-intro">A collection of courses, learning milestones, and achievements.</p>
+    </div>
  <div class="certificate-container">
 
         <div class="certificate-card">
-            <img src="certificate1.jpg" alt="Certificate 1">
+            <img src="certificates/certificate1.jpg" alt="Certificate 1">
             <h3>Certificate 1</h3>
-            <a href="certificate1.jpg" target="_blank">View Full Certificate</a>
+            <a href="certificates/certificate1.jpg" target="_blank">View Full Certificate</a>
         </div>
 
         <div class="certificate-card">
-            <img src="certificate2.jpg" alt="Certificate 2">
+            <img src="certificates/certificate2.jpg" alt="Certificate 2">
             <h3>Certificate 2</h3>
-            <a href="certificate2.jpg" target="_blank">View Full Certificate</a>
+            <a href="certificates/certificate2.jpg" target="_blank">View Full Certificate</a>
+        </div>
+
+         <div class="certificate-card">
+            <img src="certificates/certificate3.jpg" alt="Certificate 3">
+            <h3>Certificate 3</h3>
+            <a href="certificates/certificate3.jpg" target="_blank">View Full Certificate</a>
         </div>
 
     </div>
 
     <br>
     <a href="index.html" class="btn">Back to Home</a>
+    </div>
 </section>
-
+<script src="script.js"></script>
 </body>
 </html>
