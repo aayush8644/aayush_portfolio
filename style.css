@@ -3372,7 +3372,7 @@ body:not(.certificates-page):not(.contact-page) #projects .project-card:hover p 
     }
 
     body:not(.certificates-page):not(.contact-page) .home-image {
-        height: 680px;
+        height: 620px;
         align-items: flex-end;
         overflow: visible;
     }
@@ -3401,7 +3401,7 @@ body:not(.certificates-page):not(.contact-page) #projects .project-card:hover p 
 /* Blend only the portrait's bottom edge into the page background. */
 body:not(.certificates-page):not(.contact-page) .home-image .main-portrait {
     translate: 0 -60px !important;
-    transform: scale(0.9) !important;
+    transform: scale(0.95) !important;
     transform-origin: bottom center !important;
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
