@@ -3311,7 +3311,7 @@ body:not(.certificates-page):not(.contact-page) #projects .project-card:hover p 
 .home-image .main-portrait {
     position: relative !important;
     top: 0 !important;
-    translate: 0 500px !important;
+    translate: 0 100px !important;
     transform: scale(1.1) !important;
     transform-origin: bottom center !important;
 }
@@ -3351,4 +3351,58 @@ body:not(.certificates-page):not(.contact-page) #projects .project-card:hover p 
 
 @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
     .home-image { transform: none !important; }
+}
+
+/* HERO BOTTOM SPACING: keep the full lower edge of the portrait visible. */
+@media (min-width: 901px) {
+    body:not(.certificates-page):not(.contact-page) .home-image {
+        position: relative;
+        left: 25px;
+    }
+
+    body:not(.certificates-page):not(.contact-page) .home {
+        min-height: 100vh;
+        padding-top: 35px;
+        padding-bottom: 65px;
+        overflow-y: visible;
+    }
+
+    body:not(.certificates-page):not(.contact-page) .about-section {
+        padding-top: 55px;
+    }
+
+    body:not(.certificates-page):not(.contact-page) .home-image {
+        height: 680px;
+        align-items: flex-end;
+        overflow: visible;
+    }
+
+    body:not(.certificates-page):not(.contact-page) .home-image .main-portrait {
+        translate: 0 0 !important;
+        transform: none !important;
+        transform-origin: bottom center !important;
+    }
+}
+
+@media (max-width: 900px) {
+    body:not(.certificates-page):not(.contact-page) .home {
+        padding-bottom: 45px;
+    }
+    body:not(.certificates-page):not(.contact-page) .about-section {
+        padding-top: 45px;
+    }
+    body:not(.certificates-page):not(.contact-page) .home-image .main-portrait {
+        translate: 0 0 !important;
+        transform: none !important;
+        transform-origin: bottom center !important;
+    }
+}
+
+/* Blend only the portrait's bottom edge into the page background. */
+body:not(.certificates-page):not(.contact-page) .home-image .main-portrait {
+    translate: 0 -60px !important;
+    transform: scale(0.9) !important;
+    transform-origin: bottom center !important;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
 }
